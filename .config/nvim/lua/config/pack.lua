@@ -3,6 +3,8 @@
 vim.pack.add({
     -- To add automatic completion.
     { src = "https://github.com/saghen/blink.cmp" },
+    -- To enable blink.
+    { src = "https://github.com/saghen/blink.lib" },
     -- To view Git changes.
     { src = "https://github.com/lewis6991/gitsigns.nvim" },
     -- To configure the status line.
