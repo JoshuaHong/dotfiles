@@ -8,7 +8,7 @@ local treeApi = require("nvim-tree.api").tree
 vim.api.nvim_create_autocmd("VimEnter", {
     group = vim.api.nvim_create_augroup("Update plugins", { clear = true }),
     callback = function()
-        vim.pack.update({}, { force = "true" })
+        vim.pack.update(nil, { force = true })
         vim.cmd("TSUpdate")
         if not treeUtils.is_nvim_tree_buf() then
             treeApi.toggle({ focus = false })
@@ -32,7 +32,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("CursorHold", {
     group = vim.api.nvim_create_augroup("Show diagnostics", { clear = true }),
     callback = function()
-        vim.diagnostic.open_float({}, { focus = false })
+        vim.diagnostic.open_float()
     end
 })
 
