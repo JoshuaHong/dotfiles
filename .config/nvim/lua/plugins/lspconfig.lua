@@ -1,5 +1,14 @@
 -- The lspconfig configuration file.
 
+vim.lsp.config("harper_ls", {
+    filetypes = vim.list_extend(vim.lsp.config.harper_ls.filetypes, { "text" }),
+    settings = {
+        ["harper-ls"] = {
+            dialect = "Canadian"
+        }
+    }
+})
+
 vim.lsp.config("lua_ls", {
     settings = {
         Lua = {
