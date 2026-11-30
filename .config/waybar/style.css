@@ -104,12 +104,12 @@ button:hover {
 }
 
 #workspaces.taskbar button.niri-taskbar-btn.focused {
-    background-color: @overlay2;
     border-color: @overlay2;
+    background-color: @surface0;
 }
 
-#workspaces.taskbar button.niri-taskbar-btn:hover {
-    background-color: @overlay0; 
+#workspaces.taskbar button.niri-taskbar-btn:not(.focused):hover {
+    background-color: @surface0;
 }
 
 #mpris {
