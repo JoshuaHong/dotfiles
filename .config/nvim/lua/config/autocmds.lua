@@ -4,14 +4,24 @@ local constants = require("config.constants")
 local treeUtils = require("nvim-tree.utils")
 local treeApi = require("nvim-tree.api").tree
 
--- Update all plugins and open the tree on startup.
+-- Open the tree on startup.
 vim.api.nvim_create_autocmd("VimEnter", {
-    group = vim.api.nvim_create_augroup("Update plugins", { clear = true }),
+    group = vim.api.nvim_create_augroup("Open tree", { clear = true }),
     callback = function()
-        vim.pack.update(nil, { force = true })
-        vim.cmd("TSUpdate")
         if not treeUtils.is_nvim_tree_buf() then
             treeApi.toggle({ focus = false })
+        end
+    end
+})
+
+-- Update all treesitter parsers after a treesitter update.
+vim.api.nvim_create_autocmd("PackChanged", {
+    group = vim.api.nvim_create_augroup("Update treesitter", { clear = true }),
+    callback = function(event)
+        local package = event.data.spec.name
+        local operation = event.data.kind
+        if package == "nvim-treesitter" and operation == "update" then
+            vim.cmd("TSUpdate")
         end
     end
 })
