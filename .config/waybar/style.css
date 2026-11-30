@@ -109,7 +109,7 @@ button:hover {
 }
 
 #workspaces.taskbar button.niri-taskbar-btn:not(.focused):hover {
-    background-color: @surface0;
+    background-color: alpha(@overlay0, 0.5);
 }
 
 #mpris {
