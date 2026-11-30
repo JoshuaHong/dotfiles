@@ -70,7 +70,7 @@ button:hover {
 
 #workspaces.workspaces button.active {
     color: @crust;
-    background: @overlay2;
+    background-color: @overlay2;
     border-color: @overlay2;
 }
 
@@ -79,7 +79,7 @@ button:hover {
 }
 
 #workspaces.workspaces button:not(.active):hover {
-    background: @overlay0;
+    background-color: @overlay0;
 }
 
 #workspaces.taskbar button {
@@ -96,14 +96,20 @@ button:hover {
     margin: 0;
 }
 
-#workspaces.taskbar button.niri-taskbar-btn.focused {
+#workspaces.taskbar button.niri-taskbar-btn {
     background-color: rgba(35, 38, 52, 0.7);
-    border-radius: 0px;
-    border-bottom: 1px solid @text;
+    border: 1px solid @overlay0;
+    border-radius: 8px;
+    margin: 0px 2px;
 }
 
-#workspaces.taskbar button:not(.focused):hover {
-    background-color: rgba(35, 38, 52, 0.5); 
+#workspaces.taskbar button.niri-taskbar-btn.focused {
+    background-color: @overlay2;
+    border-color: @overlay2;
+}
+
+#workspaces.taskbar button.niri-taskbar-btn:hover {
+    background-color: @overlay0; 
 }
 
 #mpris {
@@ -127,83 +133,70 @@ button:hover {
 #language,
 #idle_inhibitor {
     padding: 0 10px;
-    border: 1px solid;
+    border: 1px solid @overlay0;
     border-radius: 8px;
+    background-color: rgba(35, 38, 52, 0.5);
 }
 
 #custom-updates {
     color: @rosewater;
-    border-color: @rosewater;
 }
 
 #bluetooth {
     color: @sapphire;
-    border-color: @sapphire;
 }
 
 #wireplumber {
     color: @red;
-    border-color: @red;
 }
 
 #wireplumber.source {
     color: @peach;
-    border-color: @peach;
 }
 
 #backlight {
     color: @yellow;
-    border-color: @yellow;
 }
 
 #battery {
     color: @green;
-    border-color: @green;
 }
 
 #battery.warning:not(.charging) {
     color: @yellow;
-    border-color: @yellow;
 }
 
 #battery.critical:not(.charging) {
-    background-color: @red;
-    border-color: @base;
     color: @base;
+    background-color: @red;
 }
 
 #clock {
     color: @teal;
-    border-color: @teal;
 }
 
 #clock.calendar {
     color: @blue;
-    border-color: @blue;
 }
 
 #network {
     color: @mauve;
-    border-color: @mauve;
 }
 
 #language {
     color: @pink;
-    border-color: @pink;
 }
 
 #idle_inhibitor {
     color: @text;
-    border-color: @text;
 }
 
 #idle_inhibitor.activated {
     color: @crust;
-    background: @overlay2;
-    border-color: @overlay2;
+    background-color: @overlay2;
 }
 
 #idle_inhibitor:hover,
 #idle_inhibitor.activated:hover {
-    background: @overlay0;
+    background-color: @overlay0;
 }

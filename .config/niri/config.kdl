@@ -62,16 +62,32 @@ window-rule {
 window-rule {
     match app-id="foot"
     opacity 0.9
+    background-effect {
+        blur true
+    }
+}
+
+layer-rule {
+    background-effect {
+        blur true
+    }
 }
 
 layer-rule {
     match namespace="^notifications$"
     block-out-from "screencast"
     geometry-corner-radius 10
-    opacity 0.95
+    opacity 0.9
     shadow {
         on
     }
+}
+
+blur {
+    passes 2
+    offset 3.0
+    noise 0.02
+    saturation 1.5
 }
 
 binds {

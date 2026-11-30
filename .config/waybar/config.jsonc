@@ -39,6 +39,7 @@
         }
     },
     "mpris": {
+        "interval": 1,
         "cursor": false,
         "on-click": "",
         "artist-len": 30,
