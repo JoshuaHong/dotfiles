@@ -33,7 +33,7 @@
 }
 
 window#waybar {
-    background-color: rgba(35, 38, 52, 0.5);
+    background-color: alpha(@crust, 0.5);
     border-bottom: 1px solid rgba(100, 114, 125, 0.5);
     color: @text;
     transition-property: background-color;
@@ -97,7 +97,7 @@ button:hover {
 }
 
 #workspaces.taskbar button.niri-taskbar-btn {
-    background-color: rgba(35, 38, 52, 0.7);
+    background-color: alpha(@crust, 0.5);
     border: 1px solid @overlay0;
     border-radius: 8px;
     margin: 0px 2px;
@@ -105,7 +105,7 @@ button:hover {
 
 #workspaces.taskbar button.niri-taskbar-btn.focused {
     border-color: @overlay2;
-    background-color: @surface0;
+    background-color: alpha(@overlay0, 0.5);
 }
 
 #workspaces.taskbar button.niri-taskbar-btn:not(.focused):hover {
@@ -135,7 +135,7 @@ button:hover {
     padding: 0 10px;
     border: 1px solid @overlay0;
     border-radius: 8px;
-    background-color: rgba(35, 38, 52, 0.5);
+    background-color: alpha(@crust, 0.5);
 }
 
 #custom-updates {
