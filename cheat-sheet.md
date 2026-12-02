@@ -104,5 +104,4 @@
 * Use the dedicated GPU: <code>sudo envycontrol -s nvidia</code>
 
 ### Use GPUs
-* Run a program using the dedicated GPU: <code>DRI_PRIME=1 <code><var>COMMAND</var></code></code>
-    > 📝 **Note**: The system must be set to hybrid mode.
+* Run a program using the dedicated GPU while in hybrid mode: <code>DRI_PRIME=1 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia <code><var>COMMAND</var></code></code>
