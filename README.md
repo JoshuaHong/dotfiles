@@ -1,7 +1,7 @@
 <div align = center>
 
 # Dotfiles
-![Screenshot](https://github.com/user-attachments/assets/9676454f-ba84-4c45-805a-14e2f496c65c)
+![Screenshot](https://github.com/user-attachments/assets/21da4045-97d5-4043-8131-62540635b3ec)
 The Arch Linux environment.
 </div>
 
