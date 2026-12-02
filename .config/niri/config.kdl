@@ -64,12 +64,14 @@ window-rule {
     opacity 0.9
     background-effect {
         blur true
+        xray false
     }
 }
 
 layer-rule {
     background-effect {
         blur true
+        xray false
     }
 }
 
