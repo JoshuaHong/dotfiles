@@ -73,7 +73,7 @@ The Arch Linux environment.
     > 📝 **Note**: The EFI system partition must be formatted as FAT32 on UEFI systems.
 * Set the boot partition label name: <code>fatlabel /dev/<code><var>BOOT_PARTITION</var></code> BOOT</code>
     > 📝 **Note**: Assigning labels to partitions helps referring to them later without their numbers. \
-    > 📝 **Note**: FAT volume labels are stored in uppercase, and warns that lowercase labels may not work on some systems.
+    > ⚠️ **Warning**: FAT labels should be uppercase, as lowercase labels may not work on some systems.
 * Create the swap partition: <code>mkswap -L SWAP /dev/<code><var>SWAP_PARTITION</var></code></code>
     > 💡 **Tip**: Any existing swap partitions may need to be removed in advance: <code>swapoff -a</code>.
 * Format the root partition: <code>mkfs.ext4 -L ROOT /dev/<code><var>ROOT_PARTITION</var></code></code>
@@ -216,8 +216,10 @@ The Arch Linux environment.
 ### Razer Blade
 * Set the "keep-max-bpc-unchanged" debug flag in Niri
     > 📝 **Note**: This is required to avoid breaking displays driven by the AMD GPU.
-* Set the graphics mode: <code>sudo envycontrol -s integrated</code>
-    > 📝 **Note**: Saves battery life by disabling the dedicated GPU.
+* Set the graphics mode: <code>sudo envycontrol -s <code><var>MODE</var></code></code>
+    > 📝 **Note**: Mode is either "integrated", "hybrid", or "nvidia". \
+    > 📝 **Note**: Integrated mode saves battery life by disabling the dedicated GPU. \
+    > ⚠️ **Warning**: Integrated mode may not work with external monitors.
 * Create the NVIDIA modprobe file: <code>[/etc/modprobe.d/nvidia-custom.conf](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/modprobe.d/nvidia-custom.conf)</code>
     > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU and prevent freezing when idle.
 * Set the "Enable USB Charge Function" to "Disable" in the BIOS
