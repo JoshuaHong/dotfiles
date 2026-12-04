@@ -216,12 +216,12 @@ The Arch Linux environment.
 ### Razer Blade
 * Set the "keep-max-bpc-unchanged" debug flag in Niri
     > 📝 **Note**: This is required to avoid breaking displays driven by the AMD GPU.
-* Set "render-drm-device" and "ignore-drm-device" options in Niri
-    > 💡 **Tip**: Setting "render-drm-device" to the integrated GPU and "ignore-drm-device" to the dedicated GPU forces all programs to run on the integrated GPU by default. \
-    > 💡 **Tip**: Setting "render-drm-device" to the dedicated GPU forces all programs to run on the dedicated GPU by default. \
+* Set the "render-drm-device" option in Niri
+    > 💡 **Tip**: Set "render-drm-device" to the integrated GPU to run programs on the integrated GPU by default and save battery life. \
+    > 💡 **Tip**: Set "render-drm-device" to the dedicated GPU to run programs on the dedicated GPU by default and reduce external monitor lag. \
     > 💡 **Tip**: The GPU path can be found by running: <code>ls -l /dev/dri/by-path/\*-render</code> \
     > 💡 **Tip**: The associated device can be found by running: <code>lspci | grep --ignore-case --extended-regexp "vga|display|3d"</code> \
-    > ⚠️ **Warning**: Do not set "ignore-drm-device" to the integrated GPU or else Niri will not start.
+    > ⚠️ **Warning**: Do not set "ignore-drm-device" to the integrated GPU or else Niri will show a black screen on laptops.
 * Create the NVIDIA modprobe file: <code>[/etc/modprobe.d/nvidia-pm.conf](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/modprobe.d/nvidia-pm.conf)</code>
     > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU.
 * Create the NVIDIA udev file: <code>[/etc/udev/rules.d/80-nvidia-pm.rules](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/udev/rules.d/80-nvidia-pm.rules)</code>
