@@ -95,13 +95,3 @@
 ### Forget devices
 * Forget a device: <code>bluetoothctl</code>
     * <code>remove <code><var>MAC_ADDRESS</var></code></code>
-
-## Graphics
-
-### Switch GPUs
-* Use the integrated GPU: <code>sudo envycontrol -s integrated</code>
-* Use hybrid GPUs: <code>sudo envycontrol -s hybrid</code>
-* Use the dedicated GPU: <code>sudo envycontrol -s nvidia</code>
-
-### Use GPUs
-* Run a program using the dedicated GPU while in hybrid mode: <code>DRI_PRIME=1 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia <code><var>COMMAND</var></code></code>

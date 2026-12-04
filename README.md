@@ -216,12 +216,16 @@ The Arch Linux environment.
 ### Razer Blade
 * Set the "keep-max-bpc-unchanged" debug flag in Niri
     > 📝 **Note**: This is required to avoid breaking displays driven by the AMD GPU.
-* Set the graphics mode: <code>sudo envycontrol -s <code><var>MODE</var></code></code>
-    > 📝 **Note**: Mode is either "integrated", "hybrid", or "nvidia". \
-    > 📝 **Note**: Integrated mode saves battery life by disabling the dedicated GPU. \
-    > ⚠️ **Warning**: Integrated mode may not work with external monitors.
-* Create the NVIDIA modprobe file: <code>[/etc/modprobe.d/nvidia-custom.conf](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/modprobe.d/nvidia-custom.conf)</code>
-    > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU and prevent freezing when idle.
+* Set "render-drm-device" and "ignore-drm-device" options in Niri
+    > 💡 **Tip**: Setting "render-drm-device" to the integrated GPU and "ignore-drm-device" to the dedicated GPU forces all programs to run on the integrated GPU by default. \
+    > 💡 **Tip**: Setting "render-drm-device" to the dedicated GPU forces all programs to run on the dedicated GPU by default. \
+    > 💡 **Tip**: The GPU path can be found by running: <code>ls -l /dev/dri/by-path/\*-render</code> \
+    > 💡 **Tip**: The associated device can be found by running: <code>lspci | grep --ignore-case --extended-regexp "vga|display|3d"</code> \
+    > ⚠️ **Warning**: Do not set "ignore-drm-device" to the integrated GPU or else Niri will not start.
+* Create the NVIDIA modprobe file: <code>[/etc/modprobe.d/nvidia-pm.conf](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/modprobe.d/nvidia-pm.conf)</code>
+    > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU.
+* Create the NVIDIA udev file: <code>[/etc/udev/rules.d/80-nvidia-pm.rules](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/udev/rules.d/80-nvidia-pm.rules)</code>
+    > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU.
 * Set the "Enable USB Charge Function" to "Disable" in the BIOS
     > 📝 **Note**: Saves battery life, but does not allow USB ports to charge devices unless the power adapter is plugged in.
 
@@ -230,7 +234,7 @@ The Arch Linux environment.
 # Packages
 List all packages that are not direct dependencies (includes optional dependencies): <code>pacman -Qtt</code>
 
-Count: 49
+Count: 48
 
 | Package<br>(Dependency)                                   | Justification                                                                                                    |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -244,7 +248,6 @@ Count: 49
 | brightnessctl                                             | To control the backlight brightness and save the brightness on reboot.                                           |
 | cronie                                                    | To manage cron jobs.                                                                                             |
 | efibootmgr                                                | To boot Linux without a bootloader by loading the kernel directly.                                               |
-| envycontrol \* \*\*                                       | To easily switch the GPU on NVIDIA Optimus laptops.                                                              |
 | fcitx5-hangul                                             | To enable Korean language inputs.                                                                                |
 | fnott                                                     | To display notifications.                                                                                        |
 | foot                                                      | To use the terminal.                                                                                             |
