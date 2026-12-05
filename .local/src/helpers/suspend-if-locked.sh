@@ -10,7 +10,7 @@
 
 main() {
     if isLocked; then
-        systemctl suspend
+        systemctl suspend-then-hibernate
     fi
 }
 
