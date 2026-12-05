@@ -226,8 +226,6 @@ The Arch Linux environment.
     > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU.
 * Create the NVIDIA udev file: <code>[/etc/udev/rules.d/80-nvidia-pm.rules](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/udev/rules.d/80-nvidia-pm.rules)</code>
     > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU.
-* Enable the NVIDIA service: <code>sudo systemctl enable --now nvidia-persistenced.service</code>
-    > 📝 **Note**: Prevents screen freezing by reducing the cold start latency.
 * Set the "Enable USB Charge Function" to "Disable" in the BIOS
     > 📝 **Note**: Saves battery life, but does not allow USB ports to charge devices unless the power adapter is plugged in.
 
