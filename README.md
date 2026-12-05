@@ -216,9 +216,7 @@ The Arch Linux environment.
 ### Razer Blade
 * Set the "keep-max-bpc-unchanged" debug flag in Niri
     > 📝 **Note**: This is required to avoid breaking displays driven by the AMD GPU.
-* Set the "render-drm-device" option in Niri
-    > 💡 **Tip**: Set "render-drm-device" to the integrated GPU to run programs on the integrated GPU by default and save battery life. \
-    > 💡 **Tip**: Set "render-drm-device" to the dedicated GPU to run programs on the dedicated GPU by default and reduce external monitor lag. \
+* Set the "render-drm-device" option in Niri to the integrated GPU
     > 💡 **Tip**: The GPU path can be found by running: <code>ls -l /dev/dri/by-path/\*-render</code> \
     > 💡 **Tip**: The associated device can be found by running: <code>lspci | grep --ignore-case --extended-regexp "vga|display|3d"</code> \
     > ⚠️ **Warning**: Do not set "ignore-drm-device" to the integrated GPU or else Niri will show a black screen on laptops.
