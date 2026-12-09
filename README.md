@@ -216,14 +216,14 @@ The Arch Linux environment.
 ### Razer Blade
 * Set the "keep-max-bpc-unchanged" debug flag in Niri
     > 📝 **Note**: This is required to avoid breaking displays driven by the AMD GPU.
-* Set the "render-drm-device" option in Niri to the integrated GPU
+* Set the "render-drm-device" option in Niri
+    > 📝 **Note**: Set the "render-drm-device" to the integrated GPU for power saving. \
+    > 📝 **Note**: Set the "render-drm-device" to the dedicated GPU for performance and reduced lag on external monitors. \
     > 💡 **Tip**: The GPU path can be found by running: <code>ls -l /dev/dri/by-path/\*-render</code> \
     > 💡 **Tip**: The associated device can be found by running: <code>lspci | grep --ignore-case --extended-regexp "vga|display|3d"</code> \
     > ⚠️ **Warning**: Do not set "ignore-drm-device" to the integrated GPU or else Niri will show a black screen on laptops.
-* Create the NVIDIA modprobe file: <code>[/etc/modprobe.d/nvidia-pm.conf](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/modprobe.d/nvidia-pm.conf)</code>
-    > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU.
 * Create the NVIDIA udev file: <code>[/etc/udev/rules.d/80-nvidia-pm.rules](https://raw.githubusercontent.com/JoshuaHong/dotfiles/refs/heads/master/etc/udev/rules.d/80-nvidia-pm.rules)</code>
-    > 📝 **Note**: Enable dynamic power management on the NVIDIA GPU.
+    > 📝 **Note**: Create the rules to allow dynamic power management on the NVIDIA GPU, if needed.
 * Set the "Enable USB Charge Function" to "Disable" in the BIOS
     > 📝 **Note**: Saves battery life, but does not allow USB ports to charge devices unless the power adapter is plugged in.
 
