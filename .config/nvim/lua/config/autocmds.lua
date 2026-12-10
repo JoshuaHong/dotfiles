@@ -1,6 +1,7 @@
 -- Neovim autocommands.
 
 local constants = require("config.constants")
+local helpers = require("config.helpers")
 local treeUtils = require("nvim-tree.utils")
 local treeApi = require("nvim-tree.api").tree
 
@@ -8,6 +9,7 @@ local treeApi = require("nvim-tree.api").tree
 vim.api.nvim_create_autocmd("VimEnter", {
     group = vim.api.nvim_create_augroup("Open tree", { clear = true }),
     callback = function()
+        helpers.update_pack_daily()
         if not treeUtils.is_nvim_tree_buf() then
             treeApi.toggle({ focus = false })
         end

@@ -31,8 +31,6 @@ vim.pack.add({
     { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
     -- To search files.
     { src = "https://github.com/nvim-telescope/telescope.nvim" },
-    -- To update vim plugins automatically.
-    { src = "https://github.com/swaits/tiny-packupdate.nvim" }
 })
 
 require("plugins.blink")
@@ -44,7 +42,6 @@ require("plugins.mason-lspconfig")
 require("plugins.mason-tool-installer")
 require("plugins.neoscroll")
 require("plugins.render-markdown")
-require("plugins.tiny-packupdate")
 require("plugins.telescope")
 require("plugins.tree")
 require("plugins.treesitter")

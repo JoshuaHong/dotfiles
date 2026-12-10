@@ -22,4 +22,7 @@ constants.MASON_PACKAGES = {
     "typos-lsp"
 }
 
+-- The default PDF viewer.
+constants.PDF_VIEWER = "zathura"
+
 return constants
